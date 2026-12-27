@@ -9,7 +9,11 @@ import os
 import urllib.request
 from pathlib import Path
 
-USERNAME = os.environ.get("GITHUB_USER", "Arhip4ik")
+USERNAME = (
+    os.environ.get("GITHUB_USER")
+    or os.environ.get("GITHUB_REPOSITORY_OWNER")
+    or "ArhipLab"
+)
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
 OUT_PATH = Path(__file__).resolve().parent.parent / "assets" / "stats.svg"
 

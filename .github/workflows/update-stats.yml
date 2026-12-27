@@ -23,7 +23,7 @@ jobs:
       - name: Generate stats SVG
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GITHUB_USER: Arhip4ik
+          GITHUB_USER: ${{ github.repository_owner }}
         run: python3 scripts/update_stats.py
       - name: Commit updated stats
         run: |
